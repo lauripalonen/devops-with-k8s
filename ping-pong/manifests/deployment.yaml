@@ -19,7 +19,7 @@ spec:
       #      claimName: logger-claim
       containers:
         - name: ping-pong
-          image: palolaur/pingpong:2.7
+          image: palolaur/pingpong:3.1
           env:
             - name: POSTGRES_HOST
               value: psql-svc
