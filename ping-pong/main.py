@@ -3,7 +3,7 @@ import time
 from contextlib import asynccontextmanager
 
 import psycopg
-from fastapi import FastAPI
+from fastapi import FastAPI, status, Response
 
 
 def connect_to_database():
@@ -51,9 +51,13 @@ async def lifespan(_app: FastAPI):
 
 app = FastAPI(lifespan=lifespan)
 
+@app.get("/", status_code=status.HTTP_200_OK)
+def root():
+    return {"message": "pong"}
 
-@app.get("/pingpong")
-def ping():
+
+@app.get("/pingpong", status_code=status.HTTP_200_OK)
+def ping(response: Response):
     with connect_to_database() as connection:
         result = connection.execute(
             """
@@ -64,16 +68,18 @@ def ping():
             """
         ).fetchone()
     if result is None:
+        response.status_code = status.HTTP_500_INTERNAL_SERVER_ERROR
         raise RuntimeError("PostgreSQL did not return the updated ping count")
     return f"pong {result[0]}"
 
 
-@app.get("/pings")
-def pings():
+@app.get("/pings", status_code=status.HTTP_200_OK)
+def pings(response: Response):
     with connect_to_database() as connection:
         result = connection.execute(
             "SELECT ping_count FROM ping_counter WHERE id = 1"
         ).fetchone()
     if result is None:
+        response.status_code = status.HTTP_500_INTERNAL_SERVER_ERROR
         raise RuntimeError("PostgreSQL did not return the ping count")
     return result[0]

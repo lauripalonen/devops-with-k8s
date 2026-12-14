@@ -27,7 +27,8 @@ spec:
                 path: information.txt
       containers:
         - name: log-server
-          image: palolaur/log-server:2.5
+          image: palolaur/log-server:3.2
+          imagePullPolicy: Always
           volumeMounts:
             - name: shared-logs
               mountPath: /usr/src/app/files
@@ -41,7 +42,8 @@ spec:
                   name: log-output-configmap
                   key: MESSAGE
         - name: string-generator
-          image: palolaur/string-generator:2.5
+          image: palolaur/string-generator:3.2
+          imagePullPolicy: Always
           volumeMounts:
             - name: shared-logs
               mountPath: /usr/src/app/files

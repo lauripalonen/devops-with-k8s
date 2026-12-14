@@ -1,6 +1,7 @@
 services:
   log-output:
-    image: palolaur/pingpong
+    platform: linux/amd64
+    image: palolaur/pingpong:${APP_VERSION}
     build:
       context: .
       tags:

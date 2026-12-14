@@ -1,5 +1,6 @@
 services:
   string-generator:
+    platform: linux/amd64
     image: palolaur/string-generator:${APP_VERSION}
     build:
       context: ./string-generator
@@ -7,6 +8,7 @@ services:
         - palolaur/string-generator:${APP_VERSION}
         - palolaur/string-generator:latest
   log-server:
+    platform: linux/amd64
     image: palolaur/log-server:${APP_VERSION}
     build:
       context: ./server
