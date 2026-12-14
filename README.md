@@ -37,7 +37,7 @@ Submissions for University of Helsinki course DevOps with Kubernetes
 
 [3.1](https://github.com/lauripalonen/devops-with-k8s/tree/3.1/ping-pong)  
 [3.2](https://github.com/lauripalonen/devops-with-k8s/tree/3.2/log-output)  
-[]()  
+[3.3](https://github.com/lauripalonen/devops-with-k8s/tree/3.3/log-output)  
 []()  
 []()  
 []()  
