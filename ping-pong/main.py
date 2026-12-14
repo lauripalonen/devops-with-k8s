@@ -52,11 +52,6 @@ async def lifespan(_app: FastAPI):
 app = FastAPI(lifespan=lifespan)
 
 @app.get("/", status_code=status.HTTP_200_OK)
-def root():
-    return {"message": "pong"}
-
-
-@app.get("/pingpong", status_code=status.HTTP_200_OK)
 def ping(response: Response):
     with connect_to_database() as connection:
         result = connection.execute(
@@ -71,7 +66,6 @@ def ping(response: Response):
         response.status_code = status.HTTP_500_INTERNAL_SERVER_ERROR
         raise RuntimeError("PostgreSQL did not return the updated ping count")
     return f"pong {result[0]}"
-
 
 @app.get("/pings", status_code=status.HTTP_200_OK)
 def pings(response: Response):
